@@ -1,0 +1,10 @@
+module bodyLight(clk, reset, row, col, len, on)
+input logic clk, reset, row, col;
+input logic [15:0] len;
+output logic on;
+
+enum{off=0, on=1} ns, ps;
+
+always_comb begin
+case(ps)
+off:

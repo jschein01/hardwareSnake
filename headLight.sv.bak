@@ -1,0 +1,22 @@
+module headLight(clk, reset, left, right, up, down, row, col, leftLight, rightLight, upLight, downLight, on);
+input logic clk, reset, left, right, up, down, row, col, leftLight, rightLight, upLight, downLight;
+output logic [1:0] on;
+enum{off=0, head=1, body=2} ns, ps;
+
+
+always_comb begin
+case(ps)
+off:
+if((right && leftLight == 2'b01) ^ (left && rightLight == 2'b01) ^ (up && downLight == 2'b01) ^ (down && upLight == 2'b01)) ns = head;
+
+head:
+body:
+
+always_ff begin
+if(reset)
+ps <= off;
+else
+ps <= ns;
+end
+
+endmodule

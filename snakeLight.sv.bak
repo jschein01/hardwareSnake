@@ -1,0 +1,4 @@
+module snakeLight(clk, reset, left, right, up, down, on);
+input logic clk, reset, left, right, up, down;
+output logic [1:0] on;
+

@@ -1,0 +1,8 @@
+module winCon(clk, rst, grn, red, score, wins)
+	input logic clk, rst;
+	input logic [15:0][15:0] grn, red;
+	output logic score;
+	output logic [4:0] wins;
+
+	
+	

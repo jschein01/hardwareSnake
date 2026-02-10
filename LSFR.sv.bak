@@ -1,0 +1,45 @@
+module LSFR(out);
+output logic [9:0] out;
+logic in;
+assign in = q10 ~^ q7;
+//10 ,7 into xnor
+
+always_ff @(posedge clk) begin
+in <= q1;
+end
+
+always_ff @(posedge clk) begin
+q1 <= q2;
+end
+
+always_ff @(posedge clk) begin
+q2 <= q3;
+end
+
+always_ff @(posedge clk) begin
+q3 <= q4;
+end
+
+always_ff @(posedge clk) begin
+q4 <= q5;
+end
+
+always_ff @(posedge clk) begin
+q5 <= q6;
+end
+
+always_ff @(posedge clk) begin
+q6 <= q7;
+end
+
+always_ff @(posedge clk) begin
+q7 <= q8;
+end
+
+always_ff @(posedge clk) begin
+q8 <= q9;
+end
+
+always_ff @(posedge clk) begin
+q9 <= q10;
+end

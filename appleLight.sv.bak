@@ -1,0 +1,9 @@
+module appleLight(clk, reset, row, col, appleOn)
+input logic clk, reset, row, col;
+output logic appleOn;
+enum{off =0, on = 1} ns,ps;
+
+
+
+always_comb begin
+case

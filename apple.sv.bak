@@ -1,0 +1,7 @@
+module apple(clk, rst, row_sel, col_sel, lightOn)
+input logic clk, rst, row_sel, col_sel;
+output logic lightOn;
+
+enum{off, on}
+
+if()

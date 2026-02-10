@@ -1,0 +1,13 @@
+module wallMod(clk, rst, grn ,red, out);
+input logic clk, rst;
+output logic out;
+output logic [15:0][15:0] grn, red;
+
+	generate
+		for(x = 0; x < 16; x++) begin : eachRow
+			for(y = 0; y < 16; y++) begin: eachCol
+			if(y==15)begin
+				grn[x][y] = 1;
+				red[x][y] = 1;
+			end
+endgenerate

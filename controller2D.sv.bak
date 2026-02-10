@@ -1,0 +1,25 @@
+module controller2D(clk, rst, row_sel, col_sel, leds);
+	input logic clk, rst;
+	input logic [15:0] row_sel, col_sel;
+	output logic [15:0][15:0] leds;
+	genvar x,y;
+	generate
+		for(x = 0; x < 16; x++) begin : eachRow
+			for(y = 0; y < 16; y++) begin: eachCol
+	light pixel (.clk, .rst, .row(row_sel[x]),
+	.col(col_sel[y]), .lightOn(leds[x][y]));
+		end
+			end
+endgenerate
+endmodule
+
+module light (clk, rst, row, col, lightOn);
+	input logic clk, rst, row, col;
+	output logic lightOn;
+	always_ff @ (posedge clk) begin
+	if (rst)
+	lightOn <= 1'b0;
+	else
+	lightOn <= row & col;
+	end
+endmodule
